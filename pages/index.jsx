@@ -1,15 +1,15 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import React, { useState, useEffect } from "react";
-import Button from '@material-ui/core/Button';
-import Typography from '@material-ui/core/Typography';
-import Card from '@material-ui/core/Card';
-import CardActions from '@material-ui/core/CardActions';
-import CardActionArea from '@material-ui/core/CardActionArea';
-import CardContent from '@material-ui/core/CardContent';
-import Avatar from '@material-ui/core/Avatar';
-import CardHeader from '@material-ui/core/CardHeader';
-import IconButton from '@material-ui/core/IconButton';
+import React from "react";
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import Card from '@mui/material/Card';
+import CardActions from '@mui/material/CardActions';
+import CardActionArea from '@mui/material/CardActionArea';
+import CardContent from '@mui/material/CardContent';
+import Avatar from '@mui/material/Avatar';
+import CardHeader from '@mui/material/CardHeader';
+import IconButton from '@mui/material/IconButton';
 import styles from './app.module.css';
 
 export default function App() {
@@ -46,11 +46,11 @@ export default function App() {
         <CardActionArea>
           <CardContent>
 
-            <Typography className = {styles.cardLarge} variant="h1" component="h2" color="blue" gutterBottom>
+            <Typography className = {styles.cardLarge} variant="h1" component="h2" gutterBottom>
                 <center>Welcome to Numbers Land</center>        
             </Typography>
 
-            <Typography className = {styles.cardMain} variant="h4" component="h2" color="blue" gutterBottom>
+            <Typography className = {styles.cardMain} variant="h4" component="h2" gutterBottom>
                 <center>This is a simple interface for finding more information about random integers via Numbers Land!</center>        
             </Typography>
 
@@ -60,9 +60,7 @@ export default function App() {
 
         <CardActions style={{justifyContent: 'center'}}>
 
-          <Link href={{ pathname: '/numbersMain'}}>
-            <Button variant="contained" color="primary">Numbers Land</Button>
-          </Link>
+          <Button component={Link} href="/numbersMain" variant="contained" color="primary">Numbers Land</Button>
 
       </CardActions>
 
