@@ -1,14 +1,14 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import React, { useState, useEffect } from "react";
-import Button from '@material-ui/core/Button';
-import Typography from '@material-ui/core/Typography';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
 import axios from "axios";
 import NumbersSelected from './numbersSelected';
-import Card from '@material-ui/core/Card';
-import CardActions from '@material-ui/core/CardActions';
-import CardActionArea from '@material-ui/core/CardActionArea';
-import CardContent from '@material-ui/core/CardContent';
+import Card from '@mui/material/Card';
+import CardActions from '@mui/material/CardActions';
+import CardActionArea from '@mui/material/CardActionArea';
+import CardContent from '@mui/material/CardContent';
 import styles from './app.module.css';
 
 
@@ -38,9 +38,7 @@ export default function NumbersMain() {
 
     if (selectedData.length != 0) {
         return (
-            <Link href="/numbersSelected">
-              <NumbersSelected number = {numberSelected} val = {selectedData}></NumbersSelected>
-            </Link>
+            <NumbersSelected number={numberSelected} val={selectedData} />
         )
     }
 
@@ -59,15 +57,15 @@ export default function NumbersMain() {
 
           <CardActionArea>
             <CardContent>
-              <Typography className = {styles.cardLarge} variant="h1" component="h2" color="blue" gutterBottom>
+              <Typography className = {styles.cardLarge} variant="h1" component="h2" gutterBottom>
                   <center>Welcome to Numbers Land</center>        
               </Typography>
 
-              <Typography className = {styles.cardMain} variant="h4" component="h2" color="blue" gutterBottom>
+              <Typography className = {styles.cardMain} variant="h4" component="h2" gutterBottom>
                   <center>This is a simple interface for finding more information about random numbers!</center>        
               </Typography>
 
-              <Typography className = {styles.cardLight} variant="h7" component="h2" color="blue" gutterBottom>
+              <Typography className = {styles.cardLight} variant="body1" component="h2" gutterBottom>
                   <center>To get started, click on any number below to get a random fact about that number!</center>        
               </Typography>
 
@@ -76,9 +74,7 @@ export default function NumbersMain() {
 
           <CardActions style={{justifyContent: 'center'}}>
 
-            <Link href="/">
-              <Button color = "primary">Back to Home</Button>
-            </Link>
+            <Button component={Link} href="/" color="primary">Back to Home</Button>
 
           </CardActions>
 
@@ -88,11 +84,12 @@ export default function NumbersMain() {
 
         <center>
           
-        {Object.keys(allData).map((value,index) => (
-            <Card 
+        {Object.keys(allData).map((value) => (
+            <Card
+            key={value}
             onClick = {() => onclick(value)}
             >
-              <Typography className = {styles.numbers} variant="h5" component="h5" color="blue" gutterBottom>
+              <Typography className = {styles.numbers} variant="h5" component="h5" gutterBottom>
               {value}
               </Typography>
  
